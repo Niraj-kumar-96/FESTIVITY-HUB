@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Users, Award, Globe, Heart, Crown, Sparkles, Target, Zap } from 'lucide-react';
 
 const About = () => {
@@ -8,6 +8,50 @@ const About = () => {
     { icon: Globe, label: 'Cities Worldwide', value: '25+', color: 'from-royal-600 to-midnight-700' },
     { icon: Heart, label: 'Happy Attendees', value: '100K+', color: 'from-gold-400 to-gold-500' }
   ];
+// Counter Component
+const Counter = ({ value }: { value: string }) => {
+  const [count, setCount] = useState(0);
+  const ref = useRef<HTMLDivElement | null>(null);
+  const [isVisible, setIsVisible] = useState(false);
+  const [started, setStarted] = useState(false); // 👈 NEW
+
+  // Split number + suffix (e.g. "100K+" -> 100 + "K+")
+  const match = value.match(/^(\d+)([a-zA-Z+K]*)$/);
+  const target = match ? parseInt(match[1]) : 0;
+  const suffix = match ? match[2] : '';
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsVisible(entry.isIntersecting),
+      { threshold: 0.5 }
+    );
+    if (ref.current) observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (isVisible && !started) {   // 👈 only run once
+      setStarted(true);            // 👈 mark as started
+      let start = 0;
+      const step = Math.ceil(target / 100); // smoother steps
+      const timer = setInterval(() => {
+        start += step;
+        if (start >= target) {
+          start = target;
+          clearInterval(timer);
+        }
+        setCount(start);
+      }, 20);
+    }
+  }, [isVisible, target, started]);
+
+  return (
+    <div ref={ref}>
+      {count}
+      {suffix}
+    </div>
+  );
+};
 
   const features = [
     {
@@ -59,7 +103,9 @@ const About = () => {
                 <div className={`bg-gradient-to-r ${stat.color} rounded-2xl w-20 h-20 flex items-center justify-center mx-auto mb-6 shadow-lg group-hover:shadow-xl transition-all duration-300 transform group-hover:scale-110`}>
                   <stat.icon className="h-10 w-10 text-white" />
                 </div>
-                <div className="text-4xl font-bold text-midnight-900 mb-2 group-hover:text-royal-600 transition-colors duration-300">{stat.value}</div>
+<div className="text-4xl font-bold text-midnight-900 mb-2 group-hover:text-royal-600 transition-colors duration-300">
+  <Counter value={stat.value} />
+</div>
                 <div className="text-midnight-600 font-semibold">{stat.label}</div>
               </div>
             ))}

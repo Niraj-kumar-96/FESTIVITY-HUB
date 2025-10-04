@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 import  { useState, useEffect } from 'react';
 import { Menu, X, Crown, Sparkles } from 'lucide-react';
 

@@ -162,7 +162,7 @@ const Hero = () => {
         ))}
       </div>
 
-      {/* Navigation Arrows */}
+      {/* Navigation Arrows
       <button
         onClick={prevSlide}
         onMouseEnter={() => setIsAutoPlay(false)}
@@ -178,10 +178,10 @@ const Hero = () => {
         className="absolute right-4 lg:right-8 top-1/2 transform -translate-y-1/2 p-4 bg-white/20 hover:bg-royal-600/80 text-white rounded-full transition-all duration-300 backdrop-blur-sm hover:scale-110 shadow-lg"
       >
         <ChevronRight className="h-6 w-6" />
-      </button>
+      </button> */}
 
       {/* Slide Indicators */}
-      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex space-x-3">
+      {/* <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex space-x-3">
         {slides.map((_, index) => (
           <button
             key={index}
@@ -193,7 +193,7 @@ const Hero = () => {
             } hover:scale-110`}
           />
         ))}
-      </div>
+      </div> */}
     </section>
 
       {/* Ticket Booking Modal */}
@@ -236,7 +236,7 @@ const Hero = () => {
                 onClick={() => {
                   setShowTicketModal(false);
                   // Here you would integrate with payment processing
-                  alert('Redirecting to payment...');
+                  // alert('Redirecting to payment...');
                 }}
                 className="flex-1 px-4 py-3 bg-royal-gradient text-white hover:shadow-lg rounded-xl transition-all duration-300 font-bold transform hover:scale-105"
               >
